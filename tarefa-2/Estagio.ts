@@ -1,24 +1,12 @@
 import Contrato from "./Contrato";
 
-export default class Estagio implements Contrato{
-    private readonly _titulo = 'Estágio';
-
-    constructor(private _ganhoPorHora: number = 14, private _cargaHorariaDiaria: number = 4) {
-    }
-
-    get ganhoPorHora(): number {
-        return this._ganhoPorHora;
-    }
-
-    get cargaHorariaDiaria(): number {
-        return this._cargaHorariaDiaria;
-    }
-
-    get titulo(): string {
-        return this._titulo;
+export default class Estagio extends Contrato {
+    constructor(_ganhoPorHora: number = 16, _cargaHorariaDiaria: number = 4) {
+        super(_ganhoPorHora, _cargaHorariaDiaria)
+        this._titulo = 'Estagiário'
     }
 
     calcularSalarioMensal(): number {
-        return this._ganhoPorHora * this._cargaHorariaDiaria
+        return this.ganhoPorHora * this.cargaHorariaDiaria
     }
 }

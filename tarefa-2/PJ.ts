@@ -1,24 +1,12 @@
 import Contrato from "./Contrato";
 
-export default class PJ implements Contrato {
-    private readonly _titulo = 'PJ';
-
-    constructor(private _ganhoPorHora: number = 26, private _cargaHorariaDiaria: number = 6) {
-    }
-
-    get ganhoPorHora(): number {
-        return this._ganhoPorHora;
-    }
-
-    get cargaHorariaDiaria(): number {
-        return this._cargaHorariaDiaria;
-    }
-
-    get titulo(): string {
-        return this._titulo;
+export default class PJ extends Contrato {
+    constructor(_ganhoPorHora: number = 30, _cargaHorariaDiaria: number = 6) {
+        super(_ganhoPorHora, _cargaHorariaDiaria)
+        this._titulo = 'PJ'
     }
 
     calcularSalarioMensal(): number {
-        return this._ganhoPorHora * this._cargaHorariaDiaria
+        return this.ganhoPorHora * this.cargaHorariaDiaria
     }
 }
